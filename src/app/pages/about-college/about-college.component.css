@@ -1,0 +1,154 @@
+/* ── Page Banner ──────────────────────── */
+.page-banner {
+  background: linear-gradient(135deg, #002060 0%, #003580 100%);
+  padding: 2.5rem 2rem;
+  border-bottom: 4px solid #c8900a;
+}
+
+.banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 0.6rem;
+}
+
+.breadcrumb a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover { color: #fff; }
+
+.banner-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #fff;
+}
+
+/* ── Page Content ─────────────────────── */
+.page-content {
+  padding: 3rem 2rem 4rem;
+  background: #f5f7ff;
+  min-height: 60vh;
+}
+
+.content-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ── Sections ─────────────────────────── */
+.content-section {
+  background: #fff;
+  border: 1px solid #e0e8f5;
+  border-radius: 8px;
+  padding: 2rem 2.2rem;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 2px 8px rgba(0,53,128,0.05);
+}
+
+.sec-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  color: #002060;
+  margin-bottom: 0.5rem;
+}
+
+.divider {
+  height: 3px;
+  width: 50px;
+  background: #c8900a;
+  border-radius: 2px;
+  margin-bottom: 1.3rem;
+}
+
+.content-section p {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 0.9rem;
+}
+
+.content-section p:last-child { margin-bottom: 0; }
+
+/* History Card */
+.history-card {
+  display: flex;
+  gap: 1.5rem;
+  background: #f7f9ff;
+  border: 1px solid #dde6f5;
+  border-left: 5px solid #003580;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.history-year {
+  flex-shrink: 0;
+  background: #003580;
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  text-align: center;
+  height: fit-content;
+}
+
+.history-body p {
+  margin-bottom: 0.8rem;
+}
+
+/* Info Cards */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+
+.info-card {
+  background: #f7f9ff;
+  border: 1px solid #dde6f5;
+  border-top: 4px solid #003580;
+  border-radius: 8px;
+  padding: 1.4rem 1.2rem;
+}
+
+.info-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+
+.info-card h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #002060;
+  margin-bottom: 0.5rem;
+}
+
+.info-card p {
+  color: #555;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Objectives */
+.objectives-list {
+  padding-left: 1.2rem;
+  color: #444;
+}
+
+.objectives-list li {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  margin-bottom: 0.5rem;
+  padding-left: 0.3rem;
+}
+
+.objectives-list li::marker {
+  color: #003580;
+  font-size: 1rem;
+}

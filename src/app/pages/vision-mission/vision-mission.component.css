@@ -1,0 +1,104 @@
+.vm-intro {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  border-left: 4px solid #c8900a;
+  padding-left: 1rem;
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+
+/* ── Vision List ──────────────────────── */
+.vision-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vision-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  background: #f7f9ff;
+  border: 1px solid #dde6f5;
+  border-radius: 8px;
+  padding: 1.3rem 1.4rem;
+}
+
+.vision-num {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  background: #003580;
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vision-text {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin: 0;
+  padding-top: 0.6rem;
+}
+
+/* ── Mission Cards ────────────────────── */
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+.mission-card {
+  background: #f7f9ff;
+  border: 1px solid #dde6f5;
+  border-top: 4px solid #003580;
+  border-radius: 8px;
+  padding: 1.6rem 1.4rem;
+}
+
+.mission-icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.mission-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #002060;
+  margin-bottom: 0.6rem;
+}
+
+.mission-text {
+  color: #555;
+  font-size: 0.87rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Core Values ──────────────────────── */
+.values-section { }
+
+.values-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.value-chip {
+  background: #003580;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}

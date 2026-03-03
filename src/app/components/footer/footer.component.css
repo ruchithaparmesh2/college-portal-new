@@ -1,0 +1,42 @@
+.footer {
+  background: #002060;
+  border-top: 4px solid #c8900a;
+  padding: 1.5rem 2rem;
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-col {
+  flex: 1;
+}
+
+.footer-college {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.footer-small {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.75rem;
+}
+
+.footer-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,0.15);
+}
+
+.footer-copy {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}

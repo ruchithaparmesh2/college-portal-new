@@ -1,0 +1,73 @@
+<!-- Page Banner -->
+<div class="pg-banner">
+  <div class="pg-banner-inner">
+    <nav class="pg-breadcrumb">
+      <a routerLink="/">Home</a> &rsaquo; About Us &rsaquo; <span>Faculty</span>
+    </nav>
+    <h1 class="pg-title">Our Faculty</h1>
+  </div>
+</div>
+
+<div class="pg-body">
+  <div class="pg-inner" style="max-width:1200px;">
+
+    <!-- Header Row -->
+    <div class="faculty-header">
+      <div>
+        <h2 class="pg-sec-title" style="margin-bottom:0.3rem;">Meet Our Faculty</h2>
+        <div class="pg-divider"></div>
+        <p class="fac-intro">
+          Our dedicated team of {{ faculty.length }} faculty members bring academic excellence,
+          research experience, and deep subject expertise to empower every student at TGSWRDCW, Vikarabad.
+        </p>
+      </div>
+      <div class="faculty-count-badge">
+        <span class="count-num">{{ faculty.length }}</span>
+        <span class="count-lbl">Faculty Members</span>
+      </div>
+    </div>
+
+    <!-- Department Filter Tabs -->
+    <div class="dept-tabs">
+      @for (dept of departments; track dept) {
+        <button
+          class="dept-tab"
+          [class.active]="selectedDept === dept"
+          (click)="setDept(dept)">
+          {{ dept }}
+          @if (dept !== 'All') {
+            <span class="tab-count">{{ getDeptCount(dept) }}</span>
+          }
+        </button>
+      }
+    </div>
+
+    <!-- Faculty Grid -->
+    <div class="faculty-grid">
+      @for (member of filtered; track member.name) {
+        <div class="faculty-card">
+          <div class="card-photo-wrap">
+            <img
+              [src]="'assets/' + member.image"
+              [alt]="member.name"
+              class="card-photo"
+              (error)="$any($event.target).style.display='none'; $any($event.target).nextElementSibling.style.display='flex'"
+            />
+            <div class="card-photo-fallback" style="display:none;">
+              {{ initials(member.name) }}
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name">{{ member.name }}</h3>
+            <p class="card-designation">{{ member.designation }}</p>
+            @if (member.qualifications) {
+              <p class="card-quals">{{ member.qualifications }}</p>
+            }
+            <span class="card-dept-tag">{{ member.dept }}</span>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</div>

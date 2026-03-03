@@ -1,0 +1,139 @@
+<!-- Hero Banner -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Government of Telangana &bull; TGSWREIS</div>
+    <h2 class="hero-title">Welcome to TGSWRDCW, Vikarabad</h2>
+    <p class="hero-sub">
+      Empowering Women Through Quality Education &mdash; Providing higher education to women from
+      marginalized and underprivileged communities since 2016.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/about-college" class="btn-primary">About College</a>
+      <a routerLink="/admissions" class="btn-outline">Admissions</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  @for (stat of stats; track stat.label) {
+    <div class="stat-item">
+      <span class="stat-val">{{ stat.value }}</span>
+      <span class="stat-lbl">{{ stat.label }}</span>
+    </div>
+  }
+</div>
+
+<!-- College Photo -->
+<div class="college-photo-wrap">
+  <img src="assets/college-pic.jpg" alt="Telangana Social Welfare Residential Degree College, Vikarabad" class="college-photo" />
+  <div class="college-photo-caption">TGSWRDCW, Vikarabad</div>
+</div>
+
+<!-- About Snippet -->
+<section class="about-snippet">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">About the College</h2>
+        <p>
+          <strong>Telangana Social Welfare Residential Degree College (Women), Vikarabad</strong>
+          (TGSWRDCW)  is established in 2016. It is a part of the
+          <strong>Telangana Social Welfare Residential Educational Institutions Society (TGSWREIS)</strong>
+          and aims to provide quality higher education to women from marginalized and underprivileged communities.
+        </p>
+        <p style="margin-top:0.9rem;">
+          The college is affiliated to <strong>Osmania University</strong> and offers undergraduate
+          programmes across multiple disciplines, nurturing students to become self-reliant and
+          contributing members of society.
+        </p>
+        <a routerLink="/about-college" class="read-more">Read More &rarr;</a>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <span class="h-icon">🏛️</span>
+          <div>
+            <strong>Government Institution</strong>
+            <p>Fully funded and administered by the Government of Telangana under TGSWREIS.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="h-icon">👩‍🎓</span>
+          <div>
+            <strong>Women-Only College</strong>
+            <p>Dedicated exclusively to the higher education of women from SC, ST, BC and minority communities.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <span class="h-icon">🎓</span>
+          <div>
+            <strong>Osmania University Affiliated</strong>
+            <p>All programmes are affiliated to Osmania University, Hyderabad, ensuring standard curriculum and examinations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Links -->
+<section class="quick-links-section">
+  <div class="section-inner">
+    <h2 class="section-title center">Quick Links</h2>
+    <div class="quick-links-grid">
+      @for (link of quickLinks; track link.label) {
+        <a [routerLink]="link.route" class="ql-card">
+          <span class="ql-icon">{{ link.icon }}</span>
+          <span class="ql-label">{{ link.label }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Notices Section -->
+<section class="notices-section">
+  <div class="section-inner">
+    <div class="notices-grid">
+      <div class="notice-board">
+        <div class="board-header">
+          <span class="board-dot"></span>
+          Latest Notifications
+        </div>
+        <ul class="notice-list">
+          <li class="notice-item">
+            <span class="notice-date">Feb 2026</span>
+            <span>Admissions open for academic year 2026–27. Apply through TGSWREIS official portal.</span>
+          </li>
+          <li class="notice-item">
+            <span class="notice-date">Jan 2026</span>
+            <span>Annual Sports Day and Cultural Fest — nominations open for all students.</span>
+          </li>
+          <li class="notice-item">
+            <span class="notice-date">Dec 2025</span>
+            <span>Semester examination schedule released. Students are advised to check the notice board.</span>
+          </li>
+          <li class="notice-item">
+            <span class="notice-date">Nov 2025</span>
+            <span>Special coaching classes for competitive exams commencing from December 1st.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="notice-board">
+        <div class="board-header">
+          <span class="board-dot gold"></span>
+          Important Links
+        </div>
+        <ul class="imp-links-list">
+          <li><a href="https://tgswreis.telangana.gov.in" target="_blank" rel="noopener">TGSWREIS Official Website</a></li>
+          <li><a href="https://www.osmaniauniversity.ac.in" target="_blank" rel="noopener">Osmania University</a></li>
+          <li><a href="https://telangana.gov.in" target="_blank" rel="noopener">Government of Telangana</a></li>
+          <li><a routerLink="/admissions">Admission Process</a></li>
+          <li><a routerLink="/rules-regulations">Rules &amp; Regulations</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

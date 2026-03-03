@@ -1,0 +1,137 @@
+<!-- Page Banner -->
+<div class="pg-banner">
+  <div class="pg-banner-inner">
+    <nav class="pg-breadcrumb">
+      <a routerLink="/">Home</a> &rsaquo; <span>Our Faculty</span>
+    </nav>
+    <h1 class="pg-title">Our Faculty</h1>
+  </div>
+</div>
+
+<div class="pg-body">
+  <div class="pg-inner" style="max-width:1200px;">
+
+    <!-- ══════════════════════════════
+         PRINCIPAL'S DESK
+    ══════════════════════════════ -->
+    <div class="pg-section">
+      <h2 class="pg-sec-title">Principal's Desk</h2>
+      <div class="pg-divider"></div>
+
+      <div class="principal-card">
+
+        <!-- Photo -->
+        <div class="principal-photo-wrap">
+          <img src="assets/principal.jpg" alt="Principal" class="principal-photo" />
+          <p class="principal-name">Principal</p>
+          <p class="principal-role">TGSWRDCW, Vikarabad</p>
+        </div>
+
+        <!-- Message -->
+        <div class="message-body">
+          <span class="quote-mark">&ldquo;</span>
+
+          <p class="message-text">Dear Students, Faculty, and Well-wishers,</p>
+
+          <p class="message-text">
+            It is my privilege and honour to serve as the Principal of
+            <strong>Telangana Social Welfare Residential Degree College for Women, Vikarabad</strong>.
+            This institution is not merely a place of learning — it is a home that nurtures
+            dreams, builds character, and shapes futures.
+          </p>
+
+          <p class="message-text">
+            We are deeply committed to providing every student with an environment where she
+            can grow academically, emotionally, and socially. Our students come from
+            backgrounds where opportunities have been limited, but their determination and
+            spirit are limitless. It is our duty — and our greatest joy — to ensure that
+            no barrier stands between them and their potential.
+          </p>
+
+          <p class="message-text">
+            I encourage every student to embrace learning with curiosity and courage, to
+            uphold the values of integrity and compassion, and to step forward as the
+            confident leaders our society needs. The world is waiting for you, and
+            this college will always be your strongest foundation.
+          </p>
+
+          <p class="message-text">
+            Together, let us make this institution a beacon of excellence, inclusion, and hope.
+          </p>
+
+          <div class="message-sign">
+            <p class="sign-name">Dr. Vijaya Kota</p>
+            <p class="sign-title">Principal &nbsp;|&nbsp; TGSWRDCW, Vikarabad</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         FACULTY DETAILS
+    ══════════════════════════════ -->
+    <div class="pg-section">
+
+      <!-- Header Row -->
+      <div class="faculty-header">
+        <div>
+          <h2 class="pg-sec-title" style="margin-bottom:0.3rem;">Faculty Details</h2>
+          <div class="pg-divider"></div>
+          <p class="fac-intro">
+            Our dedicated team of {{ faculty.length }} faculty members bring academic excellence,
+            research experience, and deep subject expertise to empower every student at TGSWRDCW, Vikarabad.
+          </p>
+        </div>
+        <div class="faculty-count-badge">
+          <span class="count-num">{{ faculty.length }}</span>
+          <span class="count-lbl">Faculty Members</span>
+        </div>
+      </div>
+
+      <!-- Department Filter Tabs -->
+      <div class="dept-tabs">
+        @for (dept of departments; track dept) {
+          <button
+            class="dept-tab"
+            [class.active]="selectedDept === dept"
+            (click)="setDept(dept)">
+            {{ dept }}
+            @if (dept !== 'All') {
+              <span class="tab-count">{{ getDeptCount(dept) }}</span>
+            }
+          </button>
+        }
+      </div>
+
+      <!-- Faculty Grid -->
+      <div class="faculty-grid">
+        @for (member of filtered; track member.name) {
+          <div class="faculty-card">
+            <div class="card-photo-wrap">
+              <img
+                [src]="'assets/' + member.image"
+                [alt]="member.name"
+                class="card-photo"
+                (error)="$any($event.target).style.display='none'; $any($event.target).nextElementSibling.style.display='flex'"
+              />
+              <div class="card-photo-fallback" style="display:none;">
+                {{ initials(member.name) }}
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">{{ member.name }}</h3>
+              <p class="card-designation">{{ member.designation }}</p>
+              @if (member.qualifications) {
+                <p class="card-quals">{{ member.qualifications }}</p>
+              }
+              <span class="card-dept-tag">{{ member.dept }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<header class="site-header">
+
+  <!-- Top Bar: Logos + College Name -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <img src="assets/telangana-logo.jpg" alt="Telangana Government Logo" class="logo" />
+
+      <div class="college-info">
+        <p class="college-tg">Government of Telangana &nbsp;|&nbsp; TGSWREIS</p>
+        <h1 class="college-name">Telangana Social Welfare Residential Degree College (Women)</h1>
+        <h2 class="college-location">Vikarabad</h2>
+        <p class="college-affil">Affiliated to Osmania University</p>
+      </div>
+
+      <img src="assets/college-logo.jpg" alt="College Logo" class="logo" />
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" class="nav-link">
+        Home
+      </a>
+
+      <!-- About Us Dropdown -->
+      <div class="dropdown">
+        <button class="nav-link dropdown-trigger">About Us <span class="arrow">&#9660;</span></button>
+        <div class="dropdown-menu">
+          <a routerLink="/about-college" class="dropdown-item">About College</a>
+          <a routerLink="/vision-mission" class="dropdown-item">Vision &amp; Mission</a>
+        </div>
+      </div>
+
+      <!-- Academics Dropdown -->
+      <div class="dropdown">
+        <button class="nav-link dropdown-trigger">Academics <span class="arrow">&#9660;</span></button>
+        <div class="dropdown-menu">
+          <a routerLink="/admissions" class="dropdown-item">Admissions</a>
+          <a routerLink="/departments-courses" class="dropdown-item">Departments / Courses</a>
+        </div>
+      </div>
+
+      <!-- Our Faculty Dropdown -->
+      <div class="dropdown">
+        <button class="nav-link dropdown-trigger">Our Faculty <span class="arrow">&#9660;</span></button>
+        <div class="dropdown-menu">
+          <a routerLink="/principals-desk" class="dropdown-item">Principal's Desk</a>
+          <a routerLink="/faculty" class="dropdown-item">Faculty</a>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+</header>

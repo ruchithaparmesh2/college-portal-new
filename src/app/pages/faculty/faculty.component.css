@@ -1,0 +1,202 @@
+/* ── Header Row ───────────────────────── */
+.faculty-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.fac-intro {
+  color: #555;
+  font-size: 0.93rem;
+  line-height: 1.75;
+  max-width: 700px;
+}
+
+.faculty-count-badge {
+  flex-shrink: 0;
+  background: #003580;
+  color: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  min-width: 110px;
+}
+
+.count-num {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #f5c842;
+  line-height: 1;
+}
+
+.count-lbl {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  margin-top: 0.3rem;
+}
+
+/* ── Department Filter Tabs ───────────── */
+.dept-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #dde6f5;
+}
+
+.dept-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #fff;
+  border: 1px solid #dde6f5;
+  color: #555;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.dept-tab:hover {
+  border-color: #003580;
+  color: #003580;
+}
+
+.dept-tab.active {
+  background: #003580;
+  border-color: #003580;
+  color: #fff;
+}
+
+.tab-count {
+  background: rgba(255,255,255,0.25);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.05rem 0.4rem;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.dept-tab:not(.active) .tab-count {
+  background: #f0f4ff;
+  color: #003580;
+}
+
+/* ── Faculty Grid ─────────────────────── */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 1.3rem;
+}
+
+/* ── Faculty Card ─────────────────────── */
+.faculty-card {
+  background: #fff;
+  border: 1px solid #dde6f5;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,53,128,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.faculty-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,53,128,0.13);
+}
+
+.card-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: #e8f0fe;
+  overflow: hidden;
+}
+
+.card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.faculty-card:hover .card-photo {
+  transform: scale(1.04);
+}
+
+.card-photo-fallback {
+  width: 100%;
+  height: 100%;
+  background: #003580;
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-body {
+  padding: 0.9rem 1rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-top: 3px solid #003580;
+}
+
+.card-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #002060;
+  line-height: 1.3;
+}
+
+.card-designation {
+  font-size: 0.78rem;
+  color: #c8900a;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.card-quals {
+  font-size: 0.74rem;
+  color: #666;
+  line-height: 1.5;
+  margin-top: 0.1rem;
+}
+
+.card-dept-tag {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #003580;
+  background: #e8f0fe;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  width: fit-content;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .faculty-grid { grid-template-columns: repeat(2, 1fr); }
+  .dept-tabs { gap: 0.4rem; }
+}

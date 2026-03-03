@@ -1,0 +1,167 @@
+@if (department) {
+  <!-- Department Hero Banner -->
+  <div class="dept-hero" [style.background]="'linear-gradient(135deg, ' + department.gradientFrom + ' 0%, ' + department.gradientTo + ' 100%)'">
+    <div class="dept-hero-inner">
+      <a routerLink="/" class="back-btn">← Back to Departments</a>
+      <div class="dept-hero-content">
+        <div class="dept-hero-icon">{{ department.icon }}</div>
+        <div>
+          <div class="dept-hero-tag">{{ department.shortName }} &bull; Est. {{ department.established }}</div>
+          <h1 class="dept-hero-title">{{ department.name }}</h1>
+          <p class="dept-hero-tagline">{{ department.tagline }}</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="dept-stats">
+        <div class="dept-stat">
+          <span class="dstat-val">{{ department.students }}</span>
+          <span class="dstat-lbl">Students</span>
+        </div>
+        <div class="dept-stat">
+          <span class="dstat-val">{{ department.faculty }}</span>
+          <span class="dstat-lbl">Faculty</span>
+        </div>
+        <div class="dept-stat">
+          <span class="dstat-val">{{ department.courses }}</span>
+          <span class="dstat-lbl">Courses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="detail-page">
+    <div class="detail-grid">
+
+      <!-- Left Column -->
+      <div class="detail-left">
+
+        <!-- About -->
+        <section class="detail-section">
+          <div class="section-label" [style.color]="department.color">About the Department</div>
+          <p class="about-text">{{ department.description }}</p>
+          <div class="highlights-grid">
+            @for (h of department.highlights; track h) {
+              <div class="highlight-chip" [style.border-color]="department.color + '40'" [style.color]="department.color">
+                <span class="check" [style.background]="department.color">✓</span>
+                {{ h }}
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="detail-section">
+          <div class="section-label" [style.color]="department.color">Photo Gallery</div>
+          <div class="gallery-grid">
+            @for (img of department.images; track img.url) {
+              <div class="gallery-item" (click)="openLightbox(img.url)">
+                <img [src]="img.url" [alt]="img.caption" loading="lazy" />
+                <div class="gallery-overlay">
+                  <span class="gallery-zoom">🔍</span>
+                  <p class="gallery-caption">{{ img.caption }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="detail-right">
+
+        <!-- Other Departments -->
+        <section class="detail-section">
+          <div class="section-label" [style.color]="department.color">Other Departments</div>
+          <div class="other-depts">
+            @for (d of allDepartments; track d.id) {
+              @if (d.id !== department.id) {
+                <a [routerLink]="['/department', d.slug]" class="other-dept-chip">
+                  <span>{{ d.icon }}</span>
+                  <span>{{ d.shortName }}</span>
+                </a>
+              }
+            }
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ── Leadership & Faculty ─────────────────────────────── -->
+    <div class="team-section">
+
+      <!-- Section Heading -->
+      <div class="team-heading">
+        <div class="team-heading-line" [style.background]="department.color + '30'"></div>
+        <div class="team-heading-content">
+          <h2 class="team-heading-title">Our <span class="team-heading-highlight" [style.color]="department.color">Faculty</span></h2>
+          <p class="team-heading-sub">Meet the dedicated minds who guide and inspire our students</p>
+        </div>
+        <div class="team-heading-line" [style.background]="department.color + '30'"></div>
+      </div>
+
+      <!-- Principal's Desk -->
+      <div class="principal-card" [style.border-color]="department.color + '30'">
+        <div class="principal-photo-wrap" [style.border-color]="department.color">
+          <img [src]="department.principalDesk.photo" [alt]="department.principalDesk.name" class="principal-photo" />
+          <div class="principal-badge" [style.background]="department.color">HOD</div>
+        </div>
+        <div class="principal-body">
+          <div class="principal-desk-label" [style.color]="department.color">
+            <span class="desk-icon">✦</span> Principal's Desk
+          </div>
+          <h3 class="principal-name">{{ department.principalDesk.name }}</h3>
+          <div class="principal-meta">
+            <span class="principal-desig">{{ department.principalDesk.designation }}</span>
+            <span class="principal-dot">·</span>
+            <span class="principal-qual">{{ department.principalDesk.qualification }}</span>
+          </div>
+          <blockquote class="principal-message">
+            <span class="quote-mark open" [style.color]="department.color">"</span>
+            {{ department.principalDesk.message }}
+            <span class="quote-mark close" [style.color]="department.color">"</span>
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- Faculty Details -->
+      <div class="faculty-block">
+        <div class="faculty-block-label" [style.color]="department.color">Faculty Details</div>
+        <div class="faculty-grid">
+          @for (fac of department.facultyMembers; track fac.name) {
+            <div class="faculty-card" [style.--dept-color]="department.color">
+              <div class="faculty-photo-wrap">
+                <img [src]="fac.photo" [alt]="fac.name" class="faculty-photo" />
+              </div>
+              <div class="faculty-info">
+                <h4 class="faculty-name">{{ fac.name }}</h4>
+                <div class="faculty-desig" [style.color]="department.color">{{ fac.designation }}</div>
+                <div class="faculty-qual">{{ fac.qualification }}</div>
+                <div class="faculty-spec-chip" [style.background]="department.color + '15'" [style.color]="department.color">
+                  {{ fac.specialization }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  @if (selectedImage) {
+    <div class="lightbox" (click)="closeLightbox()">
+      <button class="lightbox-close" (click)="closeLightbox()">✕</button>
+      <img [src]="selectedImage" alt="Gallery image" (click)="$event.stopPropagation()" />
+    </div>
+  }
+
+} @else {
+  <div class="not-found">
+    <p>Department not found.</p>
+    <a routerLink="/" class="back-link">← Go Home</a>
+  </div>
+}

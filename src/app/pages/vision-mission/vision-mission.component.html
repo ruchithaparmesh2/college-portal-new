@@ -1,0 +1,67 @@
+<!-- Page Banner -->
+<div class="pg-banner">
+  <div class="pg-banner-inner">
+    <nav class="pg-breadcrumb">
+      <a routerLink="/">Home</a> &rsaquo; About Us &rsaquo; <span>Vision &amp; Mission</span>
+    </nav>
+    <h1 class="pg-title">Vision &amp; Mission</h1>
+  </div>
+</div>
+
+<!-- Page Body -->
+<div class="pg-body">
+  <div class="pg-inner">
+
+    <!-- Vision -->
+    <div class="pg-section">
+      <h2 class="pg-sec-title">Our Vision</h2>
+      <div class="pg-divider"></div>
+      <p class="vm-intro">
+        We envision a future where every woman, regardless of her socio-economic background,
+        has access to world-class education and the opportunity to lead a life of dignity and achievement.
+      </p>
+      <div class="vision-list">
+        @for (v of visions; track v.number) {
+          <div class="vision-item">
+            <div class="vision-num">{{ v.number }}</div>
+            <p class="vision-text">{{ v.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="pg-section">
+      <h2 class="pg-sec-title">Our Mission</h2>
+      <div class="pg-divider"></div>
+      <p class="vm-intro">
+        Guided by our vision, our mission defines how we serve our students every day —
+        through education, environment, and empowerment.
+      </p>
+      <div class="mission-grid">
+        @for (m of missions; track m.title) {
+          <div class="mission-card">
+            <div class="mission-icon">{{ m.icon }}</div>
+            <h3 class="mission-title">{{ m.title }}</h3>
+            <p class="mission-text">{{ m.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Core Values Strip -->
+    <div class="pg-section values-section">
+      <h2 class="pg-sec-title">Core Values</h2>
+      <div class="pg-divider"></div>
+      <div class="values-row">
+        <div class="value-chip">🤝 Integrity</div>
+        <div class="value-chip">📚 Excellence</div>
+        <div class="value-chip">⚖️ Equity</div>
+        <div class="value-chip">🌍 Inclusivity</div>
+        <div class="value-chip">💡 Innovation</div>
+        <div class="value-chip">🌱 Growth</div>
+      </div>
+    </div>
+
+  </div>
+</div>
